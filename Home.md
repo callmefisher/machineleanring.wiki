@@ -38,31 +38,31 @@ Authorization: <QiniuToken>
 
 请求包
 ```
-GET /v1/apps/<appid>/devices/<encodeDeviceName>/vod/segments?start=<strartTimestamp>&end=<endTimestamp>&marker=<marker>&limit=<limit>&channelid=<Channelid>&meta.key1=<value1>&meta.key2=<value2>
+GET /v1/playback.m3u8?app=<appId>&device=<deviceId>&start=<startTimestamp>&end=<endTimestamp>
 Authorization: <QiniuToken>
 ```
-根据meta查询, 若k,v有一对则url中为`meta.key1=<value1>`  k,v有两对则url中含`meta.key1=<value1>&meta.key2=<value2>` 以此类推
+
 
 返回包
 ```
-200 {
-    "items": [
-        {
-            "from": <fromTimestamp>,
-            "to": <totTimestamp>,
-            "frame": "<frameURL>"
-        },
-        {
-            "from": <fromTimestamp>,
-            "to": <totTimestamp>,
-            "frame": "<frameURL>"
-
-        }       
-        ...
-    ],
-    "marker": "<marker>"
-}
+HTTP/1.1 200 OK
+Access-Control-Allow-Origi: *
+Connection: keep-alive
+Content-Length: xxx
+Content-Type: application/json
+Date: Wed, 26 Sep 2018 11:42:10 GMT
+Server: nginx/1.8.0
+Vary: Accept-Encoding
+X-Reqid: 6SAAABDWHM1o8FcV
+X-Whom: cs1
+#EXTM3U
+#EXT-X-VERSION:3
+#EXT-X-ALLOW-CACHE:NO
+#EXT-X-TARGETDURATION:76
+#EXT-X-MEDIA-SEQUENCE:1
+#EXT-X-DISCONTINUITY
+#EXTINF:8.914,
+http://pdw.clouddn.com/ts/ipc8a/1537856215893/1537856224807/1537855550943/7.ts?e=1537928425&token=JAwTPbkjhgbiwt89Eaxa4VsL4_xSIYJoJh4rQfOQ:fataHtj4VkBKmxHv7696BEWiG18=
+#EXTINF:8.905,
+http://pdw.clouddn.com/ts/ipc8a/1537856221786/1537856230691/1537855550943/7.ts?e=1537928433&token=JAwTPbkjhgbiwt89Eaxa4VsL4_xSIYJoJh4rQfOQ:EENqSbiXlAD3xx-FH1cXOfZ08qQ=
 ```
-
-注意:
-  1. 查询网关设备channel对应的片段记录,需要指定channelid
