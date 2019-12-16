@@ -8,7 +8,7 @@ POST /v1/startlive
 Authorization: <QiniuToken>
 {
     "appid": "<appid>",          // 必填项1: 七牛账户下，在IoT页面创建的appid
-    “deviceid”: "<deviceid>",    // 必填项2: 用户自己的设备id标识符
+    “device”: "<device>",    // 必填项2: 用户自己的设备id标识符
     "publishIP": "<publishIP>",  // 必填项3: 推流端公网ip地址
     "playIP": "<playIP>",        // 可选项4: 播放端公网ip地址
     "model": "<model>",          // 必填项: 0代表改路推流只播放，此时必须提供playIP；1代表改路流只切片存储；2代表即需要播放也需要存储，同样的需要提供playIP
