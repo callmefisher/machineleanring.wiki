@@ -36,7 +36,7 @@ Authorization: <QiniuToken>
 
 请求包
 ```
-GET /v1/playback.m3u8?app=<appId>&device=<deviceId>&start=<startTimestamp>&end=<endTimestamp>
+GET /v1/device/resource/pback.m3u8?app=<appId>&device=<deviceId>&start=<startTimestamp>&end=<endTimestamp>
 Authorization: <QiniuToken>
 ```
 
