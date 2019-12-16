@@ -30,3 +30,38 @@ Authorization: <QiniuToken>
 }
 
 ```
+
+## 回放
+### 查询切片片段
+查询某个时间段内的切片记录
+
+请求包
+```
+GET /v1/apps/<appid>/devices/<encodeDeviceName>/vod/segments?start=<strartTimestamp>&end=<endTimestamp>&marker=<marker>&limit=<limit>&channelid=<Channelid>&meta.key1=<value1>&meta.key2=<value2>
+Authorization: <QiniuToken>
+```
+根据meta查询, 若k,v有一对则url中为`meta.key1=<value1>`  k,v有两对则url中含`meta.key1=<value1>&meta.key2=<value2>` 以此类推
+
+返回包
+```
+200 {
+    "items": [
+        {
+            "from": <fromTimestamp>,
+            "to": <totTimestamp>,
+            "frame": "<frameURL>"
+        },
+        {
+            "from": <fromTimestamp>,
+            "to": <totTimestamp>,
+            "frame": "<frameURL>"
+
+        }       
+        ...
+    ],
+    "marker": "<marker>"
+}
+```
+
+注意:
+  1. 查询网关设备channel对应的片段记录,需要指定channelid
